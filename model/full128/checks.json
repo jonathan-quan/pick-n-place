@@ -1,0 +1,53 @@
+{
+  "numpy_reference_vs_torch_integer_emulation": {
+    "images": 1600,
+    "head_acc_identical": 1600,
+    "all_layers_identical": 1600
+  },
+  "deployed_path_accuracy": {
+    "test": {
+      "n": 1000,
+      "detected": 1000,
+      "err_mm_mean": 0.5320273009689233,
+      "err_mm_median": 0.5043583199085708,
+      "err_mm_p95": 1.0136980746447861,
+      "err_mm_max": 1.5967566441663992,
+      "pct_over_5mm": 0.0,
+      "pct_over_10mm": 0.0,
+      "yaw_err_deg_mean": 1.2145513296839827,
+      "yaw_err_deg_max": 5.765604691610159
+    },
+    "empty": {
+      "n": 200,
+      "detected": 0
+    },
+    "lighting": {
+      "n": 200,
+      "detected": 198,
+      "err_mm_mean": 0.776110124326812,
+      "err_mm_median": 0.6345776423667138,
+      "err_mm_p95": 2.12340696096087,
+      "err_mm_max": 3.752973905593591,
+      "pct_over_5mm": 0.0,
+      "pct_over_10mm": 0.0,
+      "yaw_err_deg_mean": 2.2191568261804573,
+      "yaw_err_deg_max": 40.786941009465586
+    },
+    "occlusion": {
+      "n": 200,
+      "detected": 59,
+      "err_mm_mean": 50.175693270804715,
+      "err_mm_median": 15.410559451258642,
+      "err_mm_p95": 156.59929864354078,
+      "err_mm_max": 239.45910080750568,
+      "pct_over_5mm": 84.5,
+      "pct_over_10mm": 62.0,
+      "yaw_err_deg_mean": 18.36155761208508,
+      "yaw_err_deg_max": 44.92450218731566
+    }
+  },
+  "verify_vectors": {
+    "exit_code": 0,
+    "output": "23 vectors, 230 tensors/packets compared, 0 mismatches"
+  }
+}

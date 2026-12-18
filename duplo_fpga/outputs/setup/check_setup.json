@@ -1,0 +1,61 @@
+{
+  "cam_pos_err_m": 0.0,
+  "cam_R_err": 2.220446049250313e-16,
+  "f_px": 565.4045677977007,
+  "native_mm_per_px_at_label_plane": 0.8857374498240419,
+  "crops": {
+    "narrow128": {
+      "key": "narrow128",
+      "workspace": "narrow",
+      "out": 128,
+      "u0": 216,
+      "v0": 55,
+      "size": 292,
+      "scale": 0.4383561643835616,
+      "mm_per_px": 2.0205885574110956
+    },
+    "full128": {
+      "key": "full128",
+      "workspace": "full",
+      "out": 128,
+      "u0": 53,
+      "v0": -27,
+      "size": 534,
+      "scale": 0.2397003745318352,
+      "mm_per_px": 3.695185923484675
+    },
+    "full160": {
+      "key": "full160",
+      "workspace": "full",
+      "out": 160,
+      "u0": 53,
+      "v0": -27,
+      "size": 534,
+      "scale": 0.299625468164794,
+      "mm_per_px": 2.9561487387877396
+    },
+    "full192": {
+      "key": "full192",
+      "workspace": "full",
+      "out": 192,
+      "u0": 53,
+      "v0": -27,
+      "size": 534,
+      "scale": 0.3595505617977528,
+      "mm_per_px": 2.4634572823231164
+    }
+  },
+  "ray_vs_seg_iou_min": 0.9806924101198402,
+  "ray_vs_seg_iou_mean": 0.9871800683461732,
+  "ray_vs_seg_mismatch_px_max": 29,
+  "roundtrip_err_m_max": 5.551115123125783e-17,
+  "ray_minus_seg_centroid_px_mean_dv_du": [
+    0.0247,
+    0.0272
+  ],
+  "ray_minus_seg_centroid_px_maxabs": 0.396061192001973,
+  "park_arm_pixels_in_spawn_area": {
+    "full": 25,
+    "narrow": 0
+  }
+}

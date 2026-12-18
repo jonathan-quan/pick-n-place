@@ -1,0 +1,1130 @@
+{
+  "narrow128": {
+    "config": "narrow128",
+    "workspace": "narrow",
+    "input": 128,
+    "grid": 16,
+    "layers": [
+      {
+        "layer": "conv1",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          128,
+          128,
+          3
+        ],
+        "out_shape": [
+          64,
+          64,
+          8
+        ],
+        "weights": 216,
+        "biases": 8,
+        "macs": 884736,
+        "in_bytes": 49152,
+        "out_bytes": 32768,
+        "dot_len": 27,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv2",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          64,
+          64,
+          8
+        ],
+        "out_shape": [
+          32,
+          32,
+          16
+        ],
+        "weights": 1152,
+        "biases": 16,
+        "macs": 1179648,
+        "in_bytes": 32768,
+        "out_bytes": 16384,
+        "dot_len": 72,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv3",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          32,
+          32,
+          16
+        ],
+        "out_shape": [
+          16,
+          16,
+          32
+        ],
+        "weights": 4608,
+        "biases": 32,
+        "macs": 1179648,
+        "in_bytes": 16384,
+        "out_bytes": 8192,
+        "dot_len": 144,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv4",
+        "kernel": 3,
+        "stride": 1,
+        "in_shape": [
+          16,
+          16,
+          32
+        ],
+        "out_shape": [
+          16,
+          16,
+          32
+        ],
+        "weights": 9216,
+        "biases": 32,
+        "macs": 2359296,
+        "in_bytes": 8192,
+        "out_bytes": 8192,
+        "dot_len": 288,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "head",
+        "kernel": 1,
+        "stride": 1,
+        "in_shape": [
+          16,
+          16,
+          32
+        ],
+        "out_shape": [
+          16,
+          16,
+          8
+        ],
+        "weights": 256,
+        "biases": 8,
+        "macs": 65536,
+        "in_bytes": 8192,
+        "out_bytes": 2048,
+        "dot_len": 32,
+        "acc_bits_worst": 26
+      }
+    ],
+    "total_macs": 5668864,
+    "conv_weights": 15448,
+    "biases": 96,
+    "deployed_params": 15544,
+    "weight_bytes_int8": 15448,
+    "weight_bram18_8banks": 8,
+    "metadata_bytes": {
+      "bias_int32": 384,
+      "requant_M0_int16": 176,
+      "requant_shift_int8": 88,
+      "head_dequant_fp32": 32,
+      "input_scale_fp32": 4
+    },
+    "metadata_total_bytes": 684,
+    "activation_bytes_int8": {
+      "input": 49152,
+      "act1": 32768,
+      "act2": 16384,
+      "act3": 8192,
+      "act4": 8192,
+      "head_int8": 2048
+    },
+    "head_out_int32_bytes": 8192,
+    "peak_pingpong_bytes": 81920,
+    "strategy_A_full_buffers": {
+      "buffer_A_bytes": 49152,
+      "buffer_B_bytes": 32768,
+      "total_bytes": 81920,
+      "bram18": 40
+    },
+    "strategy_B_stream_input": {
+      "input_line_buffer_bytes": 1536,
+      "buffer_A_bytes": 16384,
+      "buffer_B_bytes": 32768,
+      "total_bytes": 50688,
+      "bram18": 27
+    },
+    "strategy_C_line_buffered": {
+      "line_buffers_bytes": [
+        1536,
+        2048,
+        2048,
+        2048
+      ],
+      "output_map_bytes": 8192,
+      "total_bytes": 15872,
+      "bram18": 35
+    },
+    "bram18_total_A": 48,
+    "bram18_total_B": 35,
+    "bram18_total_C": 43,
+    "bram18_available": 100,
+    "acc_bits_worst": 26,
+    "dsp_for_64_macs": "64 DSP48E1 if every MAC uses a DSP (of 90); INT8 x 8-bit MACs can also be packed 2 per DSP or built in LUTs",
+    "perf": {
+      "1": {
+        "peak_gmac_s": 0.1,
+        "ideal_cycles": 5668864,
+        "ideal_latency_ms": 56.68864,
+        "latency_ms": {
+          "100pct": 56.68864,
+          "75pct": 75.58485333333333,
+          "50pct": 113.37728,
+          "25pct": 226.75456
+        },
+        "fps_compute_only": {
+          "100pct": 17.640218569364162,
+          "75pct": 13.23016392702312,
+          "50pct": 8.820109284682081,
+          "25pct": 4.4100546423410405
+        }
+      },
+      "4": {
+        "peak_gmac_s": 0.4,
+        "ideal_cycles": 1417216,
+        "ideal_latency_ms": 14.17216,
+        "latency_ms": {
+          "100pct": 14.17216,
+          "75pct": 18.896213333333332,
+          "50pct": 28.34432,
+          "25pct": 56.68864
+        },
+        "fps_compute_only": {
+          "100pct": 70.56087427745665,
+          "75pct": 52.92065570809248,
+          "50pct": 35.280437138728324,
+          "25pct": 17.640218569364162
+        }
+      },
+      "16": {
+        "peak_gmac_s": 1.6,
+        "ideal_cycles": 354304,
+        "ideal_latency_ms": 3.54304,
+        "latency_ms": {
+          "100pct": 3.54304,
+          "75pct": 4.724053333333333,
+          "50pct": 7.08608,
+          "25pct": 14.17216
+        },
+        "fps_compute_only": {
+          "100pct": 282.2434971098266,
+          "75pct": 211.68262283236993,
+          "50pct": 141.1217485549133,
+          "25pct": 70.56087427745665
+        }
+      },
+      "32": {
+        "peak_gmac_s": 3.2,
+        "ideal_cycles": 177152,
+        "ideal_latency_ms": 1.77152,
+        "latency_ms": {
+          "100pct": 1.77152,
+          "75pct": 2.3620266666666665,
+          "50pct": 3.54304,
+          "25pct": 7.08608
+        },
+        "fps_compute_only": {
+          "100pct": 564.4869942196532,
+          "75pct": 423.36524566473986,
+          "50pct": 282.2434971098266,
+          "25pct": 141.1217485549133
+        }
+      },
+      "64": {
+        "peak_gmac_s": 6.4,
+        "ideal_cycles": 88576,
+        "ideal_latency_ms": 0.88576,
+        "latency_ms": {
+          "100pct": 0.88576,
+          "75pct": 1.1810133333333332,
+          "50pct": 1.77152,
+          "25pct": 3.54304
+        },
+        "fps_compute_only": {
+          "100pct": 1128.9739884393064,
+          "75pct": 846.7304913294797,
+          "50pct": 564.4869942196532,
+          "25pct": 282.2434971098266
+        }
+      }
+    },
+    "array_mapping_example": {
+      "4x4": {
+        "cycles": 372736,
+        "latency_ms": 3.72736,
+        "utilization": 0.9505494505494505
+      },
+      "8x8": {
+        "cycles": 111616,
+        "latency_ms": 1.11616,
+        "utilization": 0.7935779816513762
+      }
+    },
+    "uart": {
+      "image_bytes": 49152,
+      "image_tx_ms": 491.52,
+      "result_full_map_int32_bytes": 8192,
+      "result_full_map_int32_ms": 81.92,
+      "result_full_map_int16_ms": 40.96,
+      "result_argmax_cell_bytes": 34,
+      "result_argmax_cell_ms": 0.34,
+      "end_to_end_ms_64pe_50pct_argmax_result": 493.63151999999997,
+      "end_to_end_ms_64pe_50pct_int16_map": 534.25152
+    }
+  },
+  "full128": {
+    "config": "full128",
+    "workspace": "full",
+    "input": 128,
+    "grid": 16,
+    "layers": [
+      {
+        "layer": "conv1",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          128,
+          128,
+          3
+        ],
+        "out_shape": [
+          64,
+          64,
+          8
+        ],
+        "weights": 216,
+        "biases": 8,
+        "macs": 884736,
+        "in_bytes": 49152,
+        "out_bytes": 32768,
+        "dot_len": 27,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv2",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          64,
+          64,
+          8
+        ],
+        "out_shape": [
+          32,
+          32,
+          16
+        ],
+        "weights": 1152,
+        "biases": 16,
+        "macs": 1179648,
+        "in_bytes": 32768,
+        "out_bytes": 16384,
+        "dot_len": 72,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv3",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          32,
+          32,
+          16
+        ],
+        "out_shape": [
+          16,
+          16,
+          32
+        ],
+        "weights": 4608,
+        "biases": 32,
+        "macs": 1179648,
+        "in_bytes": 16384,
+        "out_bytes": 8192,
+        "dot_len": 144,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv4",
+        "kernel": 3,
+        "stride": 1,
+        "in_shape": [
+          16,
+          16,
+          32
+        ],
+        "out_shape": [
+          16,
+          16,
+          32
+        ],
+        "weights": 9216,
+        "biases": 32,
+        "macs": 2359296,
+        "in_bytes": 8192,
+        "out_bytes": 8192,
+        "dot_len": 288,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "head",
+        "kernel": 1,
+        "stride": 1,
+        "in_shape": [
+          16,
+          16,
+          32
+        ],
+        "out_shape": [
+          16,
+          16,
+          8
+        ],
+        "weights": 256,
+        "biases": 8,
+        "macs": 65536,
+        "in_bytes": 8192,
+        "out_bytes": 2048,
+        "dot_len": 32,
+        "acc_bits_worst": 26
+      }
+    ],
+    "total_macs": 5668864,
+    "conv_weights": 15448,
+    "biases": 96,
+    "deployed_params": 15544,
+    "weight_bytes_int8": 15448,
+    "weight_bram18_8banks": 8,
+    "metadata_bytes": {
+      "bias_int32": 384,
+      "requant_M0_int16": 176,
+      "requant_shift_int8": 88,
+      "head_dequant_fp32": 32,
+      "input_scale_fp32": 4
+    },
+    "metadata_total_bytes": 684,
+    "activation_bytes_int8": {
+      "input": 49152,
+      "act1": 32768,
+      "act2": 16384,
+      "act3": 8192,
+      "act4": 8192,
+      "head_int8": 2048
+    },
+    "head_out_int32_bytes": 8192,
+    "peak_pingpong_bytes": 81920,
+    "strategy_A_full_buffers": {
+      "buffer_A_bytes": 49152,
+      "buffer_B_bytes": 32768,
+      "total_bytes": 81920,
+      "bram18": 40
+    },
+    "strategy_B_stream_input": {
+      "input_line_buffer_bytes": 1536,
+      "buffer_A_bytes": 16384,
+      "buffer_B_bytes": 32768,
+      "total_bytes": 50688,
+      "bram18": 27
+    },
+    "strategy_C_line_buffered": {
+      "line_buffers_bytes": [
+        1536,
+        2048,
+        2048,
+        2048
+      ],
+      "output_map_bytes": 8192,
+      "total_bytes": 15872,
+      "bram18": 35
+    },
+    "bram18_total_A": 48,
+    "bram18_total_B": 35,
+    "bram18_total_C": 43,
+    "bram18_available": 100,
+    "acc_bits_worst": 26,
+    "dsp_for_64_macs": "64 DSP48E1 if every MAC uses a DSP (of 90); INT8 x 8-bit MACs can also be packed 2 per DSP or built in LUTs",
+    "perf": {
+      "1": {
+        "peak_gmac_s": 0.1,
+        "ideal_cycles": 5668864,
+        "ideal_latency_ms": 56.68864,
+        "latency_ms": {
+          "100pct": 56.68864,
+          "75pct": 75.58485333333333,
+          "50pct": 113.37728,
+          "25pct": 226.75456
+        },
+        "fps_compute_only": {
+          "100pct": 17.640218569364162,
+          "75pct": 13.23016392702312,
+          "50pct": 8.820109284682081,
+          "25pct": 4.4100546423410405
+        }
+      },
+      "4": {
+        "peak_gmac_s": 0.4,
+        "ideal_cycles": 1417216,
+        "ideal_latency_ms": 14.17216,
+        "latency_ms": {
+          "100pct": 14.17216,
+          "75pct": 18.896213333333332,
+          "50pct": 28.34432,
+          "25pct": 56.68864
+        },
+        "fps_compute_only": {
+          "100pct": 70.56087427745665,
+          "75pct": 52.92065570809248,
+          "50pct": 35.280437138728324,
+          "25pct": 17.640218569364162
+        }
+      },
+      "16": {
+        "peak_gmac_s": 1.6,
+        "ideal_cycles": 354304,
+        "ideal_latency_ms": 3.54304,
+        "latency_ms": {
+          "100pct": 3.54304,
+          "75pct": 4.724053333333333,
+          "50pct": 7.08608,
+          "25pct": 14.17216
+        },
+        "fps_compute_only": {
+          "100pct": 282.2434971098266,
+          "75pct": 211.68262283236993,
+          "50pct": 141.1217485549133,
+          "25pct": 70.56087427745665
+        }
+      },
+      "32": {
+        "peak_gmac_s": 3.2,
+        "ideal_cycles": 177152,
+        "ideal_latency_ms": 1.77152,
+        "latency_ms": {
+          "100pct": 1.77152,
+          "75pct": 2.3620266666666665,
+          "50pct": 3.54304,
+          "25pct": 7.08608
+        },
+        "fps_compute_only": {
+          "100pct": 564.4869942196532,
+          "75pct": 423.36524566473986,
+          "50pct": 282.2434971098266,
+          "25pct": 141.1217485549133
+        }
+      },
+      "64": {
+        "peak_gmac_s": 6.4,
+        "ideal_cycles": 88576,
+        "ideal_latency_ms": 0.88576,
+        "latency_ms": {
+          "100pct": 0.88576,
+          "75pct": 1.1810133333333332,
+          "50pct": 1.77152,
+          "25pct": 3.54304
+        },
+        "fps_compute_only": {
+          "100pct": 1128.9739884393064,
+          "75pct": 846.7304913294797,
+          "50pct": 564.4869942196532,
+          "25pct": 282.2434971098266
+        }
+      }
+    },
+    "array_mapping_example": {
+      "4x4": {
+        "cycles": 372736,
+        "latency_ms": 3.72736,
+        "utilization": 0.9505494505494505
+      },
+      "8x8": {
+        "cycles": 111616,
+        "latency_ms": 1.11616,
+        "utilization": 0.7935779816513762
+      }
+    },
+    "uart": {
+      "image_bytes": 49152,
+      "image_tx_ms": 491.52,
+      "result_full_map_int32_bytes": 8192,
+      "result_full_map_int32_ms": 81.92,
+      "result_full_map_int16_ms": 40.96,
+      "result_argmax_cell_bytes": 34,
+      "result_argmax_cell_ms": 0.34,
+      "end_to_end_ms_64pe_50pct_argmax_result": 493.63151999999997,
+      "end_to_end_ms_64pe_50pct_int16_map": 534.25152
+    }
+  },
+  "full160": {
+    "config": "full160",
+    "workspace": "full",
+    "input": 160,
+    "grid": 20,
+    "layers": [
+      {
+        "layer": "conv1",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          160,
+          160,
+          3
+        ],
+        "out_shape": [
+          80,
+          80,
+          8
+        ],
+        "weights": 216,
+        "biases": 8,
+        "macs": 1382400,
+        "in_bytes": 76800,
+        "out_bytes": 51200,
+        "dot_len": 27,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv2",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          80,
+          80,
+          8
+        ],
+        "out_shape": [
+          40,
+          40,
+          16
+        ],
+        "weights": 1152,
+        "biases": 16,
+        "macs": 1843200,
+        "in_bytes": 51200,
+        "out_bytes": 25600,
+        "dot_len": 72,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv3",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          40,
+          40,
+          16
+        ],
+        "out_shape": [
+          20,
+          20,
+          32
+        ],
+        "weights": 4608,
+        "biases": 32,
+        "macs": 1843200,
+        "in_bytes": 25600,
+        "out_bytes": 12800,
+        "dot_len": 144,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv4",
+        "kernel": 3,
+        "stride": 1,
+        "in_shape": [
+          20,
+          20,
+          32
+        ],
+        "out_shape": [
+          20,
+          20,
+          32
+        ],
+        "weights": 9216,
+        "biases": 32,
+        "macs": 3686400,
+        "in_bytes": 12800,
+        "out_bytes": 12800,
+        "dot_len": 288,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "head",
+        "kernel": 1,
+        "stride": 1,
+        "in_shape": [
+          20,
+          20,
+          32
+        ],
+        "out_shape": [
+          20,
+          20,
+          8
+        ],
+        "weights": 256,
+        "biases": 8,
+        "macs": 102400,
+        "in_bytes": 12800,
+        "out_bytes": 3200,
+        "dot_len": 32,
+        "acc_bits_worst": 26
+      }
+    ],
+    "total_macs": 8857600,
+    "conv_weights": 15448,
+    "biases": 96,
+    "deployed_params": 15544,
+    "weight_bytes_int8": 15448,
+    "weight_bram18_8banks": 8,
+    "metadata_bytes": {
+      "bias_int32": 384,
+      "requant_M0_int16": 176,
+      "requant_shift_int8": 88,
+      "head_dequant_fp32": 32,
+      "input_scale_fp32": 4
+    },
+    "metadata_total_bytes": 684,
+    "activation_bytes_int8": {
+      "input": 76800,
+      "act1": 51200,
+      "act2": 25600,
+      "act3": 12800,
+      "act4": 12800,
+      "head_int8": 3200
+    },
+    "head_out_int32_bytes": 12800,
+    "peak_pingpong_bytes": 128000,
+    "strategy_A_full_buffers": {
+      "buffer_A_bytes": 76800,
+      "buffer_B_bytes": 51200,
+      "total_bytes": 128000,
+      "bram18": 72
+    },
+    "strategy_B_stream_input": {
+      "input_line_buffer_bytes": 1920,
+      "buffer_A_bytes": 25600,
+      "buffer_B_bytes": 51200,
+      "total_bytes": 78720,
+      "bram18": 51
+    },
+    "strategy_C_line_buffered": {
+      "line_buffers_bytes": [
+        1920,
+        2560,
+        2560,
+        2560
+      ],
+      "output_map_bytes": 12800,
+      "total_bytes": 22400,
+      "bram18": 35
+    },
+    "bram18_total_A": 80,
+    "bram18_total_B": 59,
+    "bram18_total_C": 43,
+    "bram18_available": 100,
+    "acc_bits_worst": 26,
+    "dsp_for_64_macs": "64 DSP48E1 if every MAC uses a DSP (of 90); INT8 x 8-bit MACs can also be packed 2 per DSP or built in LUTs",
+    "perf": {
+      "1": {
+        "peak_gmac_s": 0.1,
+        "ideal_cycles": 8857600,
+        "ideal_latency_ms": 88.576,
+        "latency_ms": {
+          "100pct": 88.576,
+          "75pct": 118.10133333333333,
+          "50pct": 177.152,
+          "25pct": 354.304
+        },
+        "fps_compute_only": {
+          "100pct": 11.289739884393063,
+          "75pct": 8.467304913294798,
+          "50pct": 5.644869942196531,
+          "25pct": 2.8224349710982657
+        }
+      },
+      "4": {
+        "peak_gmac_s": 0.4,
+        "ideal_cycles": 2214400,
+        "ideal_latency_ms": 22.144,
+        "latency_ms": {
+          "100pct": 22.144,
+          "75pct": 29.525333333333332,
+          "50pct": 44.288,
+          "25pct": 88.576
+        },
+        "fps_compute_only": {
+          "100pct": 45.15895953757225,
+          "75pct": 33.869219653179194,
+          "50pct": 22.579479768786126,
+          "25pct": 11.289739884393063
+        }
+      },
+      "16": {
+        "peak_gmac_s": 1.6,
+        "ideal_cycles": 553600,
+        "ideal_latency_ms": 5.536,
+        "latency_ms": {
+          "100pct": 5.536,
+          "75pct": 7.381333333333333,
+          "50pct": 11.072,
+          "25pct": 22.144
+        },
+        "fps_compute_only": {
+          "100pct": 180.635838150289,
+          "75pct": 135.47687861271677,
+          "50pct": 90.3179190751445,
+          "25pct": 45.15895953757225
+        }
+      },
+      "32": {
+        "peak_gmac_s": 3.2,
+        "ideal_cycles": 276800,
+        "ideal_latency_ms": 2.768,
+        "latency_ms": {
+          "100pct": 2.768,
+          "75pct": 3.6906666666666665,
+          "50pct": 5.536,
+          "25pct": 11.072
+        },
+        "fps_compute_only": {
+          "100pct": 361.271676300578,
+          "75pct": 270.95375722543355,
+          "50pct": 180.635838150289,
+          "25pct": 90.3179190751445
+        }
+      },
+      "64": {
+        "peak_gmac_s": 6.4,
+        "ideal_cycles": 138400,
+        "ideal_latency_ms": 1.384,
+        "latency_ms": {
+          "100pct": 1.384,
+          "75pct": 1.8453333333333333,
+          "50pct": 2.768,
+          "25pct": 5.536
+        },
+        "fps_compute_only": {
+          "100pct": 722.543352601156,
+          "75pct": 541.9075144508671,
+          "50pct": 361.271676300578,
+          "25pct": 180.635838150289
+        }
+      }
+    },
+    "array_mapping_example": {
+      "4x4": {
+        "cycles": 582400,
+        "latency_ms": 5.824,
+        "utilization": 0.9505494505494505
+      },
+      "8x8": {
+        "cycles": 174400,
+        "latency_ms": 1.744,
+        "utilization": 0.7935779816513762
+      }
+    },
+    "uart": {
+      "image_bytes": 76800,
+      "image_tx_ms": 768.0,
+      "result_full_map_int32_bytes": 12800,
+      "result_full_map_int32_ms": 128.0,
+      "result_full_map_int16_ms": 64.0,
+      "result_argmax_cell_bytes": 34,
+      "result_argmax_cell_ms": 0.34,
+      "end_to_end_ms_64pe_50pct_argmax_result": 771.1080000000001,
+      "end_to_end_ms_64pe_50pct_int16_map": 834.768
+    }
+  },
+  "full192": {
+    "config": "full192",
+    "workspace": "full",
+    "input": 192,
+    "grid": 24,
+    "layers": [
+      {
+        "layer": "conv1",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          192,
+          192,
+          3
+        ],
+        "out_shape": [
+          96,
+          96,
+          8
+        ],
+        "weights": 216,
+        "biases": 8,
+        "macs": 1990656,
+        "in_bytes": 110592,
+        "out_bytes": 73728,
+        "dot_len": 27,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv2",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          96,
+          96,
+          8
+        ],
+        "out_shape": [
+          48,
+          48,
+          16
+        ],
+        "weights": 1152,
+        "biases": 16,
+        "macs": 2654208,
+        "in_bytes": 73728,
+        "out_bytes": 36864,
+        "dot_len": 72,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv3",
+        "kernel": 3,
+        "stride": 2,
+        "in_shape": [
+          48,
+          48,
+          16
+        ],
+        "out_shape": [
+          24,
+          24,
+          32
+        ],
+        "weights": 4608,
+        "biases": 32,
+        "macs": 2654208,
+        "in_bytes": 36864,
+        "out_bytes": 18432,
+        "dot_len": 144,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "conv4",
+        "kernel": 3,
+        "stride": 1,
+        "in_shape": [
+          24,
+          24,
+          32
+        ],
+        "out_shape": [
+          24,
+          24,
+          32
+        ],
+        "weights": 9216,
+        "biases": 32,
+        "macs": 5308416,
+        "in_bytes": 18432,
+        "out_bytes": 18432,
+        "dot_len": 288,
+        "acc_bits_worst": 26
+      },
+      {
+        "layer": "head",
+        "kernel": 1,
+        "stride": 1,
+        "in_shape": [
+          24,
+          24,
+          32
+        ],
+        "out_shape": [
+          24,
+          24,
+          8
+        ],
+        "weights": 256,
+        "biases": 8,
+        "macs": 147456,
+        "in_bytes": 18432,
+        "out_bytes": 4608,
+        "dot_len": 32,
+        "acc_bits_worst": 26
+      }
+    ],
+    "total_macs": 12754944,
+    "conv_weights": 15448,
+    "biases": 96,
+    "deployed_params": 15544,
+    "weight_bytes_int8": 15448,
+    "weight_bram18_8banks": 8,
+    "metadata_bytes": {
+      "bias_int32": 384,
+      "requant_M0_int16": 176,
+      "requant_shift_int8": 88,
+      "head_dequant_fp32": 32,
+      "input_scale_fp32": 4
+    },
+    "metadata_total_bytes": 684,
+    "activation_bytes_int8": {
+      "input": 110592,
+      "act1": 73728,
+      "act2": 36864,
+      "act3": 18432,
+      "act4": 18432,
+      "head_int8": 4608
+    },
+    "head_out_int32_bytes": 18432,
+    "peak_pingpong_bytes": 184320,
+    "strategy_A_full_buffers": {
+      "buffer_A_bytes": 110592,
+      "buffer_B_bytes": 73728,
+      "total_bytes": 184320,
+      "bram18": 96
+    },
+    "strategy_B_stream_input": {
+      "input_line_buffer_bytes": 2304,
+      "buffer_A_bytes": 36864,
+      "buffer_B_bytes": 73728,
+      "total_bytes": 112896,
+      "bram18": 67
+    },
+    "strategy_C_line_buffered": {
+      "line_buffers_bytes": [
+        2304,
+        3072,
+        3072,
+        3072
+      ],
+      "output_map_bytes": 18432,
+      "total_bytes": 29952,
+      "bram18": 43
+    },
+    "bram18_total_A": 104,
+    "bram18_total_B": 75,
+    "bram18_total_C": 51,
+    "bram18_available": 100,
+    "acc_bits_worst": 26,
+    "dsp_for_64_macs": "64 DSP48E1 if every MAC uses a DSP (of 90); INT8 x 8-bit MACs can also be packed 2 per DSP or built in LUTs",
+    "perf": {
+      "1": {
+        "peak_gmac_s": 0.1,
+        "ideal_cycles": 12754944,
+        "ideal_latency_ms": 127.54944,
+        "latency_ms": {
+          "100pct": 127.54944,
+          "75pct": 170.06592,
+          "50pct": 255.09888,
+          "25pct": 510.19776
+        },
+        "fps_compute_only": {
+          "100pct": 7.840097141939627,
+          "75pct": 5.880072856454721,
+          "50pct": 3.9200485709698136,
+          "25pct": 1.9600242854849068
+        }
+      },
+      "4": {
+        "peak_gmac_s": 0.4,
+        "ideal_cycles": 3188736,
+        "ideal_latency_ms": 31.88736,
+        "latency_ms": {
+          "100pct": 31.88736,
+          "75pct": 42.51648,
+          "50pct": 63.77472,
+          "25pct": 127.54944
+        },
+        "fps_compute_only": {
+          "100pct": 31.36038856775851,
+          "75pct": 23.520291425818883,
+          "50pct": 15.680194283879255,
+          "25pct": 7.840097141939627
+        }
+      },
+      "16": {
+        "peak_gmac_s": 1.6,
+        "ideal_cycles": 797184,
+        "ideal_latency_ms": 7.97184,
+        "latency_ms": {
+          "100pct": 7.97184,
+          "75pct": 10.62912,
+          "50pct": 15.94368,
+          "25pct": 31.88736
+        },
+        "fps_compute_only": {
+          "100pct": 125.44155427103404,
+          "75pct": 94.08116570327553,
+          "50pct": 62.72077713551702,
+          "25pct": 31.36038856775851
+        }
+      },
+      "32": {
+        "peak_gmac_s": 3.2,
+        "ideal_cycles": 398592,
+        "ideal_latency_ms": 3.98592,
+        "latency_ms": {
+          "100pct": 3.98592,
+          "75pct": 5.31456,
+          "50pct": 7.97184,
+          "25pct": 15.94368
+        },
+        "fps_compute_only": {
+          "100pct": 250.88310854206807,
+          "75pct": 188.16233140655106,
+          "50pct": 125.44155427103404,
+          "25pct": 62.72077713551702
+        }
+      },
+      "64": {
+        "peak_gmac_s": 6.4,
+        "ideal_cycles": 199296,
+        "ideal_latency_ms": 1.99296,
+        "latency_ms": {
+          "100pct": 1.99296,
+          "75pct": 2.65728,
+          "50pct": 3.98592,
+          "25pct": 7.97184
+        },
+        "fps_compute_only": {
+          "100pct": 501.76621708413614,
+          "75pct": 376.3246628131021,
+          "50pct": 250.88310854206807,
+          "25pct": 125.44155427103404
+        }
+      }
+    },
+    "array_mapping_example": {
+      "4x4": {
+        "cycles": 838656,
+        "latency_ms": 8.38656,
+        "utilization": 0.9505494505494505
+      },
+      "8x8": {
+        "cycles": 251136,
+        "latency_ms": 2.51136,
+        "utilization": 0.7935779816513762
+      }
+    },
+    "uart": {
+      "image_bytes": 110592,
+      "image_tx_ms": 1105.92,
+      "result_full_map_int32_bytes": 18432,
+      "result_full_map_int32_ms": 184.32,
+      "result_full_map_int16_ms": 92.16,
+      "result_argmax_cell_bytes": 34,
+      "result_argmax_cell_ms": 0.34,
+      "end_to_end_ms_64pe_50pct_argmax_result": 1110.24592,
+      "end_to_end_ms_64pe_50pct_int16_map": 1202.0659200000002
+    }
+  }
+}

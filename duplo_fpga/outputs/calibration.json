@@ -1,0 +1,77 @@
+{
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "fovy_deg": 46.0,
+    "fx": 565.4045677977007,
+    "fy": 565.4045677977007,
+    "cx": 320.0,
+    "cy": 240.0,
+    "pos": [
+      0.2115,
+      0.0368,
+      0.52
+    ],
+    "R_world_from_cam": [
+      [
+        2.220446049250313e-16,
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        2.220446049250313e-16,
+        -0.0
+      ],
+      [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "convention": "continuous pixels (pixel i spans [i,i+1)); camera looks along its -z; image v down"
+  },
+  "label_plane_z": 0.0192,
+  "crops": {
+    "narrow128": {
+      "key": "narrow128",
+      "workspace": "narrow",
+      "out": 128,
+      "u0": 216,
+      "v0": 55,
+      "size": 292,
+      "scale": 0.4383561643835616,
+      "mm_per_px": 2.0205885574110956
+    },
+    "full128": {
+      "key": "full128",
+      "workspace": "full",
+      "out": 128,
+      "u0": 53,
+      "v0": -27,
+      "size": 534,
+      "scale": 0.2397003745318352,
+      "mm_per_px": 3.695185923484675
+    },
+    "full160": {
+      "key": "full160",
+      "workspace": "full",
+      "out": 160,
+      "u0": 53,
+      "v0": -27,
+      "size": 534,
+      "scale": 0.299625468164794,
+      "mm_per_px": 2.9561487387877396
+    },
+    "full192": {
+      "key": "full192",
+      "workspace": "full",
+      "out": 192,
+      "u0": 53,
+      "v0": -27,
+      "size": 534,
+      "scale": 0.3595505617977528,
+      "mm_per_px": 2.4634572823231164
+    }
+  }
+}

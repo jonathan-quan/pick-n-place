@@ -1,0 +1,420 @@
+{
+  "name": "duplo_fpga full128 Duplo-brick detector",
+  "config": "full128",
+  "source_checkpoint": "outputs/train/full128/best.pt",
+  "calibration_method": "max",
+  "input": {
+    "shape": [
+      128,
+      128,
+      3
+    ],
+    "dtype": "uint8",
+    "layout": "HWC, RGB, row-major",
+    "scale": 0.00392156862745098,
+    "zero_point": 0,
+    "wire_order": "row 0: (x0 R,G,B), (x1 R,G,B), ...; then row 1 ...; 49,152 bytes",
+    "preprocessing": {
+      "crop_u0": 53,
+      "crop_v0": -27,
+      "crop_size": 534,
+      "outside_frame": 0,
+      "resize": "cv2.resize INTER_AREA to 128x128 (OpenCV 4.13)",
+      "source": "640x480 RGB top camera"
+    }
+  },
+  "layers": [
+    {
+      "name": "conv1",
+      "type": "conv2d",
+      "kernel": 3,
+      "stride": 2,
+      "pad": 1,
+      "in_shape": [
+        128,
+        128,
+        3
+      ],
+      "out_shape": [
+        64,
+        64,
+        8
+      ],
+      "in_ch": 3,
+      "out_ch": 8,
+      "macs": 884736,
+      "weights": {
+        "dtype": "int8",
+        "shape": [
+          8,
+          3,
+          3,
+          3
+        ],
+        "layout": "[cout][ky][kx][cin]",
+        "count": 216
+      },
+      "bias": {
+        "dtype": "int32",
+        "count": 8
+      },
+      "requant": true,
+      "files": {
+        "weights_npy": "weights/conv1_w.npy",
+        "weights_mem": "weights/conv1_w.mem",
+        "weights_bin": "weights/conv1_w.bin",
+        "bias_npy": "weights/conv1_b.npy",
+        "bias_mem": "weights/conv1_b.mem",
+        "bias_bin": "weights/conv1_b.bin",
+        "M0_npy": "weights/conv1_M0.npy",
+        "M0_mem": "weights/conv1_M0.mem",
+        "shift_npy": "weights/conv1_shift.npy",
+        "shift_mem": "weights/conv1_shift.mem"
+      },
+      "activation": "ReLU (the clamp at 0 in requantisation)",
+      "output": {
+        "dtype": "uint8",
+        "scale": 0.05163394570142992,
+        "zero_point": 0
+      },
+      "requant_formula": "y = clamp((acc*M0[c] + 2^(shift[c]-1)) >> shift[c], 0, 255), >> arithmetic"
+    },
+    {
+      "name": "conv2",
+      "type": "conv2d",
+      "kernel": 3,
+      "stride": 2,
+      "pad": 1,
+      "in_shape": [
+        64,
+        64,
+        8
+      ],
+      "out_shape": [
+        32,
+        32,
+        16
+      ],
+      "in_ch": 8,
+      "out_ch": 16,
+      "macs": 1179648,
+      "weights": {
+        "dtype": "int8",
+        "shape": [
+          16,
+          3,
+          3,
+          8
+        ],
+        "layout": "[cout][ky][kx][cin]",
+        "count": 1152
+      },
+      "bias": {
+        "dtype": "int32",
+        "count": 16
+      },
+      "requant": true,
+      "files": {
+        "weights_npy": "weights/conv2_w.npy",
+        "weights_mem": "weights/conv2_w.mem",
+        "weights_bin": "weights/conv2_w.bin",
+        "bias_npy": "weights/conv2_b.npy",
+        "bias_mem": "weights/conv2_b.mem",
+        "bias_bin": "weights/conv2_b.bin",
+        "M0_npy": "weights/conv2_M0.npy",
+        "M0_mem": "weights/conv2_M0.mem",
+        "shift_npy": "weights/conv2_shift.npy",
+        "shift_mem": "weights/conv2_shift.mem"
+      },
+      "activation": "ReLU (the clamp at 0 in requantisation)",
+      "output": {
+        "dtype": "uint8",
+        "scale": 0.04869846046623103,
+        "zero_point": 0
+      },
+      "requant_formula": "y = clamp((acc*M0[c] + 2^(shift[c]-1)) >> shift[c], 0, 255), >> arithmetic"
+    },
+    {
+      "name": "conv3",
+      "type": "conv2d",
+      "kernel": 3,
+      "stride": 2,
+      "pad": 1,
+      "in_shape": [
+        32,
+        32,
+        16
+      ],
+      "out_shape": [
+        16,
+        16,
+        32
+      ],
+      "in_ch": 16,
+      "out_ch": 32,
+      "macs": 1179648,
+      "weights": {
+        "dtype": "int8",
+        "shape": [
+          32,
+          3,
+          3,
+          16
+        ],
+        "layout": "[cout][ky][kx][cin]",
+        "count": 4608
+      },
+      "bias": {
+        "dtype": "int32",
+        "count": 32
+      },
+      "requant": true,
+      "files": {
+        "weights_npy": "weights/conv3_w.npy",
+        "weights_mem": "weights/conv3_w.mem",
+        "weights_bin": "weights/conv3_w.bin",
+        "bias_npy": "weights/conv3_b.npy",
+        "bias_mem": "weights/conv3_b.mem",
+        "bias_bin": "weights/conv3_b.bin",
+        "M0_npy": "weights/conv3_M0.npy",
+        "M0_mem": "weights/conv3_M0.mem",
+        "shift_npy": "weights/conv3_shift.npy",
+        "shift_mem": "weights/conv3_shift.mem"
+      },
+      "activation": "ReLU (the clamp at 0 in requantisation)",
+      "output": {
+        "dtype": "uint8",
+        "scale": 0.044663012808470064,
+        "zero_point": 0
+      },
+      "requant_formula": "y = clamp((acc*M0[c] + 2^(shift[c]-1)) >> shift[c], 0, 255), >> arithmetic"
+    },
+    {
+      "name": "conv4",
+      "type": "conv2d",
+      "kernel": 3,
+      "stride": 1,
+      "pad": 1,
+      "in_shape": [
+        16,
+        16,
+        32
+      ],
+      "out_shape": [
+        16,
+        16,
+        32
+      ],
+      "in_ch": 32,
+      "out_ch": 32,
+      "macs": 2359296,
+      "weights": {
+        "dtype": "int8",
+        "shape": [
+          32,
+          3,
+          3,
+          32
+        ],
+        "layout": "[cout][ky][kx][cin]",
+        "count": 9216
+      },
+      "bias": {
+        "dtype": "int32",
+        "count": 32
+      },
+      "requant": true,
+      "files": {
+        "weights_npy": "weights/conv4_w.npy",
+        "weights_mem": "weights/conv4_w.mem",
+        "weights_bin": "weights/conv4_w.bin",
+        "bias_npy": "weights/conv4_b.npy",
+        "bias_mem": "weights/conv4_b.mem",
+        "bias_bin": "weights/conv4_b.bin",
+        "M0_npy": "weights/conv4_M0.npy",
+        "M0_mem": "weights/conv4_M0.mem",
+        "shift_npy": "weights/conv4_shift.npy",
+        "shift_mem": "weights/conv4_shift.mem"
+      },
+      "activation": "ReLU (the clamp at 0 in requantisation)",
+      "output": {
+        "dtype": "uint8",
+        "scale": 0.049311925111113,
+        "zero_point": 0
+      },
+      "requant_formula": "y = clamp((acc*M0[c] + 2^(shift[c]-1)) >> shift[c], 0, 255), >> arithmetic"
+    },
+    {
+      "name": "head",
+      "type": "conv2d",
+      "kernel": 1,
+      "stride": 1,
+      "pad": 0,
+      "in_shape": [
+        16,
+        16,
+        32
+      ],
+      "out_shape": [
+        16,
+        16,
+        8
+      ],
+      "in_ch": 32,
+      "out_ch": 8,
+      "macs": 65536,
+      "weights": {
+        "dtype": "int8",
+        "shape": [
+          8,
+          1,
+          1,
+          32
+        ],
+        "layout": "[cout][ky][kx][cin]",
+        "count": 256
+      },
+      "bias": {
+        "dtype": "int32",
+        "count": 8
+      },
+      "requant": false,
+      "files": {
+        "weights_npy": "weights/head_w.npy",
+        "weights_mem": "weights/head_w.mem",
+        "weights_bin": "weights/head_w.bin",
+        "bias_npy": "weights/head_b.npy",
+        "bias_mem": "weights/head_b.mem",
+        "bias_bin": "weights/head_b.bin"
+      },
+      "activation": "none",
+      "output": {
+        "dtype": "int32 accumulator (bias included)"
+      }
+    }
+  ],
+  "output": {
+    "grid": [
+      16,
+      16
+    ],
+    "stride": 8,
+    "channels": 8,
+    "dtype": "int32",
+    "channel_names": [
+      "objectness",
+      "dx",
+      "dy",
+      "log_w",
+      "log_h",
+      "cos4phi",
+      "sin4phi",
+      "reserved"
+    ]
+  },
+  "head_dequant": {
+    "acc_scale": [
+      0.00015247990640746876,
+      9.566653540236516e-05,
+      0.00010654875362937669,
+      2.828210134920384e-05,
+      3.070788919161956e-05,
+      0.00015700917465719507,
+      0.0001455949113631795,
+      3.882828748906535e-16
+    ],
+    "channel_names": [
+      "objectness",
+      "dx",
+      "dy",
+      "log_w",
+      "log_h",
+      "cos4phi",
+      "sin4phi",
+      "reserved"
+    ],
+    "note": "f[c] = acc[c] * acc_scale[c] (laptop side)"
+  },
+  "best_cell_rule": "argmax of head channel 0 (signed int32) over the 16x16 grid; ties -> first in raster order (row i, then column j)",
+  "presence_rule": "present if acc0 >= 0 (sigmoid(f0) >= 0.5)",
+  "packet": {
+    "bytes": 34,
+    "python_struct": "<BB8i",
+    "byte_order": "little-endian",
+    "fields": [
+      {
+        "bytes": "0",
+        "name": "i",
+        "type": "uint8"
+      },
+      {
+        "bytes": "1",
+        "name": "j",
+        "type": "uint8"
+      },
+      {
+        "bytes": "2-5",
+        "name": "acc[i,j,0] (objectness)",
+        "type": "int32 two's complement"
+      },
+      {
+        "bytes": "6-9",
+        "name": "acc[i,j,1] (dx)",
+        "type": "int32 two's complement"
+      },
+      {
+        "bytes": "10-13",
+        "name": "acc[i,j,2] (dy)",
+        "type": "int32 two's complement"
+      },
+      {
+        "bytes": "14-17",
+        "name": "acc[i,j,3] (log_w)",
+        "type": "int32 two's complement"
+      },
+      {
+        "bytes": "18-21",
+        "name": "acc[i,j,4] (log_h)",
+        "type": "int32 two's complement"
+      },
+      {
+        "bytes": "22-25",
+        "name": "acc[i,j,5] (cos4phi)",
+        "type": "int32 two's complement"
+      },
+      {
+        "bytes": "26-29",
+        "name": "acc[i,j,6] (sin4phi)",
+        "type": "int32 two's complement"
+      },
+      {
+        "bytes": "30-33",
+        "name": "acc[i,j,7] (reserved)",
+        "type": "int32 two's complement"
+      }
+    ]
+  },
+  "decode": {
+    "u": "8*(j + f1)",
+    "v": "8*(i + f2)",
+    "w": "8*exp(f3)",
+    "h": "8*exp(f4)",
+    "phi": "atan2(f6, f5)/4",
+    "native": "u_n = u*size/128 + u0, v_n = v*size/128 + v0",
+    "world": "ray-plane intersection at z = label_plane_z"
+  },
+  "totals": {
+    "weights": 15448,
+    "biases": 96,
+    "requant_channels": 88,
+    "macs": 5668864,
+    "int8_parameter_bytes": {
+      "weights_int8": 15448,
+      "biases_int32": 384,
+      "M0_uint16": 176,
+      "shift_uint8": 88,
+      "total": 16096
+    },
+    "laptop_side_float_constants": "8 head acc_scale (float64) + camera/crop calibration"
+  }
+}

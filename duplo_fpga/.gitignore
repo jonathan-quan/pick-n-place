@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/
+outputs/setup/_*.py
+outputs/**/*.log
+.pydeps/
+outputs/**/_*
+.pydeps_gui/

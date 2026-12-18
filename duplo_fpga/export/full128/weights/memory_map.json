@@ -1,0 +1,82 @@
+{
+  "all_weights_int8.mem": {
+    "conv1": {
+      "offset": 0,
+      "count": 216
+    },
+    "conv2": {
+      "offset": 216,
+      "count": 1152
+    },
+    "conv3": {
+      "offset": 1368,
+      "count": 4608
+    },
+    "conv4": {
+      "offset": 5976,
+      "count": 9216
+    },
+    "head": {
+      "offset": 15192,
+      "count": 256
+    }
+  },
+  "all_bias_int32.mem": {
+    "conv1": {
+      "offset": 0,
+      "count": 8
+    },
+    "conv2": {
+      "offset": 8,
+      "count": 16
+    },
+    "conv3": {
+      "offset": 24,
+      "count": 32
+    },
+    "conv4": {
+      "offset": 56,
+      "count": 32
+    },
+    "head": {
+      "offset": 88,
+      "count": 8
+    }
+  },
+  "all_M0_uint16.mem": {
+    "conv1": {
+      "offset": 0,
+      "count": 8
+    },
+    "conv2": {
+      "offset": 8,
+      "count": 16
+    },
+    "conv3": {
+      "offset": 24,
+      "count": 32
+    },
+    "conv4": {
+      "offset": 56,
+      "count": 32
+    }
+  },
+  "all_shift_uint8.mem": {
+    "conv1": {
+      "offset": 0,
+      "count": 8
+    },
+    "conv2": {
+      "offset": 8,
+      "count": 16
+    },
+    "conv3": {
+      "offset": 24,
+      "count": 32
+    },
+    "conv4": {
+      "offset": 56,
+      "count": 32
+    }
+  }
+}

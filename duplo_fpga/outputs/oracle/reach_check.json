@@ -1,0 +1,14 @@
+{
+  "full": {
+    "poses_checked": 2800,
+    "plan_failures": 0,
+    "at_joint_limit": 0,
+    "failures": []
+  },
+  "narrow": {
+    "poses_checked": 2912,
+    "plan_failures": 0,
+    "at_joint_limit": 0,
+    "failures": []
+  }
+}

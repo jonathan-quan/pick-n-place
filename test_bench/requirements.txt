@@ -1,0 +1,6 @@
+numpy
+Pillow
+mujoco
+pyserial
+matplotlib
+opencv-python
