@@ -1,0 +1,20 @@
+{
+  "n": 16,
+  "success_rate": 1.0,
+  "grasp_rate": 1.0,
+  "success_red": 1.0,
+  "n_red": 8,
+  "success_blue": 1.0,
+  "n_blue": 8,
+  "outcomes": {
+    "success": 16
+  },
+  "unreachable": 0,
+  "collision_episodes": 0,
+  "mean_completion_s": 5.747916666666667,
+  "mean_control_wall_s": 0.16407760625088486,
+  "mean_perception_ms": 0.010756250048871152,
+  "workspace": "full",
+  "params": {},
+  "wall_s": 2.0274858474731445
+}

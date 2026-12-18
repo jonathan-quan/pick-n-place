@@ -1,0 +1,39 @@
+{
+  "selection": "full128",
+  "decode": {
+    "narrow128": "refine3x3",
+    "full128": "refine3x3",
+    "full160": "refine3x3",
+    "full192": "refine3x3"
+  },
+  "rows": [
+    {
+      "config": "narrow128",
+      "workspace": "narrow",
+      "input": 128,
+      "meets_fp32": true,
+      "meets_int8": true
+    },
+    {
+      "config": "full128",
+      "workspace": "full",
+      "input": 128,
+      "meets_fp32": true,
+      "meets_int8": true
+    },
+    {
+      "config": "full160",
+      "workspace": "full",
+      "input": 160,
+      "meets_fp32": true,
+      "meets_int8": true
+    },
+    {
+      "config": "full192",
+      "workspace": "full",
+      "input": 192,
+      "meets_fp32": true,
+      "meets_int8": true
+    }
+  ]
+}

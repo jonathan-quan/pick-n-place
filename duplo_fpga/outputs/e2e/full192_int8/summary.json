@@ -1,0 +1,64 @@
+{
+  "n": 100,
+  "success_rate": 1.0,
+  "grasp_rate": 1.0,
+  "success_red": 1.0,
+  "n_red": 50,
+  "success_blue": 1.0,
+  "n_blue": 50,
+  "outcomes": {
+    "success": 100
+  },
+  "unreachable": 0,
+  "collision_episodes": 0,
+  "mean_completion_s": 5.576999999999999,
+  "mean_control_wall_s": 0.1636552849997679,
+  "mean_perception_ms": 8.524898999821744,
+  "config": "full192",
+  "precision": "int8",
+  "decode": "refine3x3",
+  "episodes": 100,
+  "wall_s": 33.50053787231445,
+  "causes": {
+    "success": 100
+  },
+  "detections": 100,
+  "incorrect_center_gt_5mm": 0,
+  "incorrect_center_gt_10mm": 0,
+  "orientation_err_gt_35deg": 0,
+  "perception_err_mm": {
+    "mean": 0.5222549135880391,
+    "median": 0.5252926838357714,
+    "p95": 0.90862583551592,
+    "max": 1.0227654459901017
+  },
+  "perception_yaw_err_deg": {
+    "mean": 0.8975679976976073,
+    "max": 2.877683452095261
+  },
+  "missed_grasps": 0,
+  "motion_planning_failures": 0,
+  "cnn_latency_cpu_ms": {
+    "preprocess_ms": 1.0398499980510678,
+    "cnn_ms": 1.2345499999355525,
+    "decode_ms": 0.41354999848408625
+  },
+  "cnn_latency_gpu_ms": null,
+  "oracle_same_scenes": {
+    "n": 100,
+    "success_rate": 1.0,
+    "grasp_rate": 1.0,
+    "success_red": 1.0,
+    "n_red": 50,
+    "success_blue": 1.0,
+    "n_blue": 50,
+    "outcomes": {
+      "success": 100
+    },
+    "unreachable": 0,
+    "collision_episodes": 0,
+    "mean_completion_s": 5.581,
+    "mean_control_wall_s": 0.14821566400081793,
+    "mean_perception_ms": 0.007739000211586244
+  }
+}

@@ -1,0 +1,11 @@
+.venv/
+mujoco_menagerie/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+**/.pydeps*/
+duplo_fpga/data/
+test_bench/selftest_out/*
+!test_bench/selftest_out/grip_verification/
+!test_bench/selftest_out/reach_verification/

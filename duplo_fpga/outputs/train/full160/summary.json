@@ -1,0 +1,43 @@
+{
+  "config": "full160",
+  "workspace": "full",
+  "input": 160,
+  "grid": 20,
+  "mm_per_input_px": 2.9561487387877396,
+  "params": {
+    "conv_weights": 15448,
+    "trainable_params": 15632,
+    "bn_affine": 176,
+    "bn_running_stats": 176,
+    "head_bias": 8,
+    "deployed_weights": 15448,
+    "deployed_biases": 96,
+    "deployed_params_total": 15544
+  },
+  "settings": {
+    "epochs_max": 50,
+    "batch": 64,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "patience": 10,
+    "seed": 0,
+    "amp_bf16": true,
+    "optimizer": "AdamW",
+    "schedule": "cosine to 1e-5",
+    "early_stop_metric": "val mean mm"
+  },
+  "data_load_s": 0.686748299995088,
+  "epochs_run": 50,
+  "best_epoch": 49,
+  "best_val_mean_mm": 0.3556888512010036,
+  "total_train_s": 120.58956639999815,
+  "mean_epoch_s": 2.321708537999948,
+  "mean_step_ms": 18.573668303999582,
+  "mean_samples_per_s": 3944.672595879727,
+  "gpu_util_mean_pct": 54.71014492753623,
+  "gpu_mem_used_max_mib": 4622.16015625,
+  "torch_max_allocated_mib": 1042.2529296875,
+  "checkpoint_bytes": 70773,
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch": "2.14.1+cu130"
+}

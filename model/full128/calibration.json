@@ -1,0 +1,45 @@
+{
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "fovy_deg": 46.0,
+    "fx": 565.4045677977007,
+    "fy": 565.4045677977007,
+    "cx": 320.0,
+    "cy": 240.0,
+    "pos": [
+      0.2115,
+      0.0368,
+      0.52
+    ],
+    "R_world_from_cam": [
+      [
+        2.220446049250313e-16,
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        2.220446049250313e-16,
+        -0.0
+      ],
+      [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "convention": "continuous pixels (pixel i spans [i,i+1)); camera looks along its -z; image v down"
+  },
+  "crop": {
+    "key": "full128",
+    "workspace": "full",
+    "out": 128,
+    "u0": 53,
+    "v0": -27,
+    "size": 534,
+    "scale": 0.2397003745318352,
+    "mm_per_px": 3.695185923484675
+  },
+  "label_plane_z": 0.0192
+}

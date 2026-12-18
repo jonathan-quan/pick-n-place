@@ -1,0 +1,81 @@
+{
+  "points": 615,
+  "cases": {
+    "camera x offset 1 mm": {
+      "mean_mm": 1.0000000000000007,
+      "max_mm": 1.0000000000000564
+    },
+    "camera height error 1 mm": {
+      "mean_mm": 0.2021197798884317,
+      "max_mm": 0.42084497354723754
+    },
+    "camera x offset 2 mm": {
+      "mean_mm": 2.0000000000000013,
+      "max_mm": 2.0000000000000573
+    },
+    "camera height error 2 mm": {
+      "mean_mm": 0.40423955977686526,
+      "max_mm": 0.841689947094541
+    },
+    "camera x offset 5 mm": {
+      "mean_mm": 5.000000000000004,
+      "max_mm": 5.00000000000006
+    },
+    "camera height error 5 mm": {
+      "mean_mm": 1.0105988994421675,
+      "max_mm": 2.1042248677363893
+    },
+    "camera tilt 0.1 deg (about world x)": {
+      "mean_mm": 0.9097777181862192,
+      "max_mm": 1.023185151521184
+    },
+    "camera rotation 0.1 deg (about vertical)": {
+      "mean_mm": 0.17666497215135232,
+      "max_mm": 0.36784408518951844
+    },
+    "camera tilt 0.25 deg (about world x)": {
+      "mean_mm": 2.2744777284220485,
+      "max_mm": 2.5607439500359463
+    },
+    "camera rotation 0.25 deg (about vertical)": {
+      "mean_mm": 0.44166213607639687,
+      "max_mm": 0.9196096001910882
+    },
+    "camera tilt 0.5 deg (about world x)": {
+      "mean_mm": 4.549119097978401,
+      "max_mm": 5.130837384147613
+    },
+    "camera rotation 0.5 deg (about vertical)": {
+      "mean_mm": 0.8833221699976851,
+      "max_mm": 1.8392148233666663
+    },
+    "camera tilt 1.0 deg (about world x)": {
+      "mean_mm": 9.099284374909592,
+      "max_mm": 10.299673580397931
+    },
+    "camera rotation 1.0 deg (about vertical)": {
+      "mean_mm": 1.7666275228145345,
+      "max_mm": 3.6783946307342466
+    },
+    "field of view error +0.1 deg (focal length -0.24 %)": {
+      "mean_mm": 0.24568431303535088,
+      "max_mm": 0.5115531408029784
+    },
+    "field of view error +0.25 deg (focal length -0.60 %)": {
+      "mean_mm": 0.6145531965541977,
+      "max_mm": 1.2795958114045363
+    },
+    "field of view error +0.5 deg (focal length -1.20 %)": {
+      "mean_mm": 1.230252600166483,
+      "max_mm": 2.5615782050590243
+    },
+    "table / brick-top height error 2 mm": {
+      "mean_mm": 0.40423955977686993,
+      "max_mm": 0.841689947094638
+    },
+    "table / brick-top height error 5 mm": {
+      "mean_mm": 1.0105988994421713,
+      "max_mm": 2.104224867736525
+    }
+  }
+}
